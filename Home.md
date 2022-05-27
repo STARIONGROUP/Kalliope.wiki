@@ -8,7 +8,17 @@ Kalliope is a set of C# libraries used to read and write ORM2 files. Kalliope is
 
 # Solution Structure
 
-> MORE COMING SOON
+The Kalliope solution contains the following projects:
+  - Kalliope: Provides the POCO classes that have been (reverse-engineered) from the ORM2 and associated meta-models.
+  - Kalliope.Common: Provides common C# attributes and enumeration data-types that are used throughout the solution.
+  - Kalliope.DTO: Provides code-generated DTO representions of the POCO classes. Instances of DTO classes are read from a data-source such as an XML file or a REST API.
+  - Kalliope.Dal: Provides code-generated factory classess and business logic that convert DTO's into a dereferenced POCO based object-graph.
+  - Kalliope.Xml: Provides XML Readers that deserialize the contents of an ORM2 (XML) file.
+  - Kalliope.Xml.Tests: Suite of tests to verify that the `Kalliope.Xml` works properly.
+  - Kalliope.Generator: Provides convention-based dotliquid code generators that use the Kalliope library for code-generation
+  - Kalliope.Generator.Tests: Suite of tests to verify the code-generators and to perform code-generation
+
+  For a detailed run down of the structure of each project, please read [[Solution Structure|Solution-Structure]]
 
 # License
 
@@ -17,4 +27,3 @@ The Kalliope libraries are provided to the community under the Apache License 2.
 # Contributions
 
 Contributions to the code-base are welcome. However, before we can accept your contributions we ask any contributor to sign the Contributor License Agreement (CLA) and send this digitaly signed to s.gerene@rheagroup.com. You can find the CLA's in the CLA folder.
-
