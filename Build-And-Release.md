@@ -4,9 +4,9 @@ Kalliope is developed using Visual Studio 2022.
 
 The following tools are used by the RHEA development team:
 
-  - Visual Studio 2022 Professional (Community Edtion will work as well)
-  - Resharper Ultimate 2021.3 or later
-  - Git Extensions
+  - Visual [Studio 2022](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&channel=Release&version=VS2022) Professional (Community Edtion will work as well)
+  - [Jetbrains Resharper Ultimate](https://www.jetbrains.com/dotnet/) 2022.1 or later
+  - [Git Extensions](https://gitextensions.github.io/)
 
 ## Build
 

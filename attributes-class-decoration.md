@@ -1,6 +1,6 @@
 # Kalliope Attributes
 
-The POCO classes of the Kalliope library are decorated with C# attributes to provide the _description_, _generalization_ and _containment_ relationship of each of the classes. The property attribute is used to make aspects such as the property _name_, _type_ and _multiplicity_ explicit. The attributes are used by the code-generators to generate DTO's (and decorate them), and 
+The POCO classes of the Kalliope library are decorated with C# attributes to provide the _description_, _generalization_ and _containment_ relationship of each of the classes. The property attribute is used to make aspects such as the property _name_, _type_ and _multiplicity_ explicit. The attributes are used by the code-generators to generate DTO's (and decorate them).
 
 The following attributes can be identified:
 
