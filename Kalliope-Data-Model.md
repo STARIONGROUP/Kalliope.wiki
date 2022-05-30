@@ -7,15 +7,17 @@ The Kalliope libraries are an implementation of the ORM2 data-model. The ORM2 da
 
 The ORM2 data-model contains data-types, classes and relationships (associations) between the classes. The data-model is made up of different parts:
 
-  - Core
-  - Diagrams
-  - Custom Properties
+  - **Core**
+  - **Diagrams**
+  - **Custom Properties**
 
 ## Core
 
-The core part of the ORM2 data-model is encoded in the [ORMCore.dsl](https://github.com/RHEAGROUP/Kalliope/blob/master/Kalliope/Resources/ORMCore.dsl) file. The classes, relationships and datatypes encoded in the [ORMCore.dsl](https://github.com/RHEAGROUP/Kalliope/blob/master/Kalliope/Resources/ORMCore.dsl) file are translated into C#.
+The core part of the ORM2 data-model is encoded in the [ORMCore.dsl](https://github.com/RHEAGROUP/Kalliope/blob/master/Kalliope/Resources/ORMCore.dsl) file. The classes, relationships and datatypes encoded in the [ORMCore.dsl](https://github.com/RHEAGROUP/Kalliope/blob/master/Kalliope/Resources/ORMCore.dsl) file are [[translated|orm-reverse-engineering]] into C# POCO classes in the **Kalliope** library. Each class ORM2 model derives from the derives from the abstract super-type `ModelThing` which contains the `Id` property (a string-based unique identifier). The Enumeration data-types contained in the ORM2 data-model are contained in the **Kalliope.Common** library. 
 
 ## Diagrams
+
+> MORE COMING SOON
 
 ## Custom Properties
 
