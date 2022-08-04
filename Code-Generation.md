@@ -12,6 +12,8 @@ Codegeneration can be used to generate anything that is relevant to your project
   - Graph Schema and Graph queries such as Cypher, SPARQL, etc.
   - Object Relational Mappings (not to be confused with Object Role Modelling)
 
+> In order to use Kalliope it needs to be installed in your C# project: `dotnet add package Kalliope.Xml`
+
 The first step in code generation is to read an ORM model and to have it available as an object graph in memory. This is done using the `OrmFileReader`. The following code-snippet demonstrates how this is done:
 
 ```
