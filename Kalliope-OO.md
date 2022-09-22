@@ -14,7 +14,7 @@ We have chosen to create an intermediate layer between the ORM classes and the t
 
 #### Property Classes:
 
-* **Property**: abstract base class for all property type classes, implements **IProperty **interface
+* **Property**: abstract base class for all property type classes, implements **IProperty** interface
 * **ValueTypeProperty**: A specific class to be used for properties that exist based in an ORM **ValueType**
 * **ReferenceProperty**: A base class to be used for properties that exist based in an ORM **EntityType**, or **ObjectifiedType**
 * **ClassProperty**: A specific class to be used for properties that exist based in an ORM **EntityType**
