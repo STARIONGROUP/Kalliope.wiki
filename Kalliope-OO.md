@@ -15,10 +15,10 @@ We have chosen to create an intermediate layer between the ORM classes and the t
 #### Property Classes:
 
 * `Property`: abstract base class for all property type classes, implements `IProperty` interface
-* `ValueTypeProperty`: A specific class to be used for properties that exist based in an ORM **ValueType**
-* `ReferenceProperty`: A base class to be used for properties that exist based in an ORM **EntityType**, or **ObjectifiedType**
-* `ClassProperty`: A specific class to be used for properties that exist based in an ORM **EntityType**
-* `ObjectifiedClassProperty`: A specific class to be used for properties that exist based in an ORM **ObjectifiedType**
+* `ValueTypeProperty`: A specific class to be used for properties that exist based in an ORM **ValueType**, is a subclass of `Property`.
+* `ReferenceProperty`: A base class to be used for properties that exist based in an ORM **EntityType**, or **ObjectifiedType**, is a subclass of `Property`.
+* `ClassProperty`: A specific class to be used for properties that exist based in an ORM **EntityType**, is a subclass of `ReferenceProperty`.
+* `ObjectifiedClassProperty`: A specific class to be used for properties that exist based in an ORM **ObjectifiedType**, is a subclass of `ReferenceProperty`.
 
 #### ClassGenerator
 
