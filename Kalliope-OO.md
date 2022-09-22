@@ -94,7 +94,7 @@ The DataType property of a `ValueTypeProperty` is based on the ORM **ValueType**
 
 If the `ValueTypeProperty` represents an ImplicitBooleanValue the Name of the `ValueTypeProperty` will be derived from the ORM **FactType**'s ReadingOrders. Otherwise the Name of the ORM **Role** that resulted in the creation of the `ValueTypeProperty` will be set as the Name of the `ValueTypeProperty`. If that Name is empty, the ORM **ObjectType**'s name will be set as the Name of the `ValueTypeProperty`.
 
-#### `ReferenceProperty` (`ClassProperty` and `ObjectifiedClassProperty`)
+#### ReferenceProperty (ClassProperty and ObjectifiedClassProperty)
 
 The DataType property of a `ReferenceProperty` is the ORM **ObjectType**'s Name as a TitleCase representation (EveryWordStartsWithACapitalLetter).
 
