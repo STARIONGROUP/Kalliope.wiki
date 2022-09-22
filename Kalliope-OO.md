@@ -8,21 +8,21 @@ We have chosen to create an intermediate layer between the ORM classes and the t
 
 #### Class classes:
 
-* Class: abstract baseclass for all Class type classes, inherits from StructuralFeature
-* EntityClass: A specific class to be used for Classes that exist based on an ORM EntityType, inherits from Class
-* ObjectifiedClass: A specific class to be used for Classes that exist based on an ORM ObjectifiedType, inherits from Class
+* **Class**: abstract baseclass for all Class type classes, inherits from **StructuralFeature**
+* **EntityClass**: A specific class to be used for Classes that exist based on an ORM **EntityType**, inherits from **Class**
+* **ObjectifiedClass**: A specific class to be used for Classes that exist based on an ORM **ObjectifiedType**, inherits from **Class**
 
 #### Property Classes:
 
-* Property: abstract base class for all property type classes, implements IProperty interface
-* ValueTypeProperty: A specific class to be used for properties that exist based in an ORM ValueType
-* ReferenceProperty: A base class to be used for properties that exist based in an ORM EntityType, or ObjectifiedType
-* ClassProperty: A specific class to be used for properties that exist based in an ORM EntityType
-* ObjectifiedClassProperty: A specific class to be used for properties that exist based in an ORM ObjectifiedType
+* **Property**: abstract base class for all property type classes, implements **IProperty **interface
+* **ValueTypeProperty**: A specific class to be used for properties that exist based in an ORM **ValueType**
+* **ReferenceProperty**: A base class to be used for properties that exist based in an ORM **EntityType**, or **ObjectifiedType**
+* **ClassProperty**: A specific class to be used for properties that exist based in an ORM **EntityType**
+* **ObjectifiedClassProperty**: A specific class to be used for properties that exist based in an ORM **ObjectifiedType**
 
 #### ClassGenerator
 
-The ClassGenerator is the main entrance to convert an ORM model to an OO class structure.
+The **ClassGenerator **is the main entrance to convert an ORM model to an OO class structure.
 
 It has a Generate() method that Finds all **EntityTypes** and **ObjectifiedTypes** in the ORM model and creates **Class** classes based on those types.
 
