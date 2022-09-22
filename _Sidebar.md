@@ -12,6 +12,9 @@
 1. [[Kalliope Attributes|attributes-class-decoration]]
 1. [[Code Generation|Kalliope-Code-Generation]]
 
+## Kalliope ORM to OO
+1. [[Intermediate OO classes|Kalliope-OO]]
+
 ## Code Generation with Kalliope
 1. [[Code Generation|Code-Generation]]
 
