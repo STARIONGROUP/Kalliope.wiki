@@ -98,12 +98,11 @@ If the `ValueTypeProperty` represents an ImplicitBooleanValue the Name of the `V
 
 The DataType property of a `ReferenceProperty` is the ORM **ObjectType**'s Name as a TitleCase representation (EveryWordStartsWithACapitalLetter).
 
-When the `Class` where the `ReferenceProperty` will be added to is an ORM **ObjectifiedType** then the ORM **ObjectifiedType**'s Name will be used as the `ReferenceProperty`'s Name.
+**Order of assumptions when "calculating" the name of a `ReferenceProperty`**
 
-When the ORM **Role's** Name that resulted in the creation of the `ReferenceProperty` is not empty, then the ORM **Role's** Name will be used as the `ReferenceProperty`'s Name.
-
-When the first ORM **ReadingOrder** of the ORM **FactType**'s ReadingOrders property is equal to the `Class`'s ORM **ObjectType,** the ORM **ReadingOrder** will be used to "calculate" and set the `ReferenceProperty`'s Name. 
-
-Otherwise the ORM **FactType**'s name will be set as the `ReferenceProperty`'s Name. Is that is emtpy, the ORM **ObjectType**'s Name that resulted in the creation of the `ReferenceProperty` will be set as the `ReferenceProperty`'s Name.
+- When the ORM **Role's** Name that resulted in the creation of the `ReferenceProperty` is not empty, then the ORM **Role's** Name will be used as the `ReferenceProperty`'s Name.
+- When the `Class` where the `ReferenceProperty` will be added to is an ORM **ObjectifiedType** then the ORM **ObjectifiedType**'s Name will be used as the `ReferenceProperty`'s Name.
+- When the first ORM **ReadingOrder** of the ORM **FactType**'s ReadingOrders property is equal to the `Class`'s ORM **ObjectType,** the ORM **ReadingOrder** will be used to "calculate" and set the `ReferenceProperty`'s Name. 
+- Otherwise the ORM **FactType**'s name will be set as the `ReferenceProperty`'s Name. Is that is emtpy, the ORM **ObjectType**'s Name that resulted in the creation of the `ReferenceProperty` will be set as the `ReferenceProperty`'s Name.
 
 When the Multiplicity of the ORM **Role** that resulted in the creation of the `ReferenceProperty` is ORM **Multiplicity.OneToMany** or **Multiplicity.ZeroToMany**, an "s" is added as the suffix of the `ReferenceProperty`'s Name.
