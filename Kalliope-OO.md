@@ -68,7 +68,7 @@ If a PlayedRole is an ORM **SupertypeMetaRole** then its SubType counterpart in 
 
 When the ORM **ObjectifiedType**'s PlayedRole is contained in an ORM **ImpliedFactTType** and the PlayedRole is an ORM **RoleProxy**, it means that the other ORM **Role** in the ORM **ImpliedFactType** has a reference to an ORM **ObjectifiedType,** or a list of that ORM **ObjectifiedType.** A new `ObjectifiedClassProperty` will be created for this.
 
-When the ORM **ObjectifiedType**'s PlayedRole is contained in an ORM **FactTType**, it means that the other ORM **Role** properties have a reference to an ORM **EntityType,** or ORM **ValueType,** or to a list of that ORM **EntityType,** or ORM **ValueType.** Based on the specific ORM **ObjectType** a `ValueTypeProperty` or a `ClassTypeProperty` will be added to the `EntityClass`'s Properties property.
+When the ORM **ObjectifiedType**'s PlayedRole is contained in an ORM **FacttType**, it means that the other ORM **Role** properties have a reference to an ORM **EntityType,** or ORM **ValueType,** or to a list of that ORM **EntityType,** or ORM **ValueType.** Based on the specific ORM **ObjectType** a `ValueTypeProperty` or a `ClassTypeProperty` will be added to the `EntityClass`'s Properties property.
 
 When all properties have been added to the `EntityClass`'s, or `ObjectifiedClass`'s Properties property the system searches for Name properties of the individual Properties that are the Equal to each other. A sequencial number starting from 1 is added as a suffix to all the "double name" properties. All properties in the Properties property are then sorted by their Name property.
 
@@ -102,7 +102,7 @@ When the `Class` where the `ReferenceProperty` will be added to is an ORM **Obje
 
 When the ORM **Role's** Name that resulted in the creation of the `ReferenceProperty` is not empty, then the ORM **Role's** Name will be used as the `ReferenceProperty`'s Name.
 
-When the first ORM **ReadingOrder** of the ORM **FactType**'s ReadingOrders property is equal to the `Class`'s ORM **ObjectType,** the ORM **ReadingOrder** will be used to "calculate" and set the `ReferenceProperty`'s Name. The prefix of the `Class`'s name will NOT be added to the `ReferenceProperty`'s Name.
+When the first ORM **ReadingOrder** of the ORM **FactType**'s ReadingOrders property is equal to the `Class`'s ORM **ObjectType,** the ORM **ReadingOrder** will be used to "calculate" and set the `ReferenceProperty`'s Name. 
 
 Otherwise the ORM **FactType**'s name will be set as the `ReferenceProperty`'s Name. Is that is emtpy, the ORM **ObjectType**'s Name that resulted in the creation of the `ReferenceProperty` will be set as the `ReferenceProperty`'s Name.
 
