@@ -16,9 +16,7 @@ We have chosen to create an intermediate layer between the ORM classes and the t
 
 * `Property`: abstract base class for all property type classes, implements `IProperty` interface
 * `ValueTypeProperty`: A specific class to be used for properties that exist based in an ORM **ValueType**, is a subclass of `Property`.
-* `ReferenceProperty`: A base class to be used for properties that exist based in an ORM **EntityType**, or **ObjectifiedType**, is a subclass of `Property`.
-* `ClassProperty`: A specific class to be used for properties that exist based in an ORM **EntityType**, is a subclass of `ReferenceProperty`.
-* `ObjectifiedClassProperty`: A specific class to be used for properties that exist based in an ORM **ObjectifiedType**, is a subclass of `ReferenceProperty`.
+* `ReferenceProperty`: A class to be used for properties that exist based in an ORM **EntityType**, or **ObjectifiedType**, is a subclass of `Property`.
 
 #### ClassGenerator
 
@@ -66,9 +64,9 @@ If a PlayedRole is an ORM **SubtypeMetaRole** then its SuperType counterpart in 
 
 If a PlayedRole is an ORM **SupertypeMetaRole** then its SubType counterpart in the related ORM **FactType** is added to the `ObjectifiedClass`'s SubType list property. 
 
-When the ORM **ObjectifiedType**'s PlayedRole is contained in an ORM **ImpliedFactTType** and the PlayedRole is an ORM **RoleProxy**, it means that the other ORM **Role** in the ORM **ImpliedFactType** has a reference to an ORM **ObjectifiedType,** or a list of that ORM **ObjectifiedType.** A new `ObjectifiedClassProperty` will be created for this.
+When the ORM **ObjectifiedType**'s PlayedRole is contained in an ORM **ImpliedFactTType** and the PlayedRole is an ORM **RoleProxy**, it means that the other ORM **Role** in the ORM **ImpliedFactType** has a reference to an ORM **ObjectifiedType,** or a list of that ORM **ObjectifiedType.** A new `ReferenceProperty` will be created for this.
 
-When the ORM **ObjectifiedType**'s PlayedRole is contained in an ORM **FacttType**, it means that the other ORM **Role** properties have a reference to an ORM **EntityType,** or ORM **ValueType,** or to a list of that ORM **EntityType,** or ORM **ValueType.** Based on the specific ORM **ObjectType** a `ValueTypeProperty` or a `ClassTypeProperty` will be added to the `EntityClass`'s Properties property.
+When the ORM **ObjectifiedType**'s PlayedRole is contained in an ORM **FacttType**, it means that the other ORM **Role** properties have a reference to an ORM **EntityType,** or ORM **ValueType,** or to a list of that ORM **EntityType,** or ORM **ValueType.** Based on the specific ORM **ObjectType** a `ValueTypeProperty` or an `ReferenceProperty` will be added to the `EntityClass`'s Properties property.
 
 When all properties have been added to the `EntityClass`'s, or `ObjectifiedClass`'s Properties property the system searches for Name properties of the individual Properties that are the Equal to each other. A sequencial number starting from 1 is added as a suffix to all the "double name" properties. All properties in the Properties property are then sorted by their Name property.
 
@@ -84,25 +82,25 @@ The Definition Text, and the Note are added to the `Property`.
 
 The Name of the `Property` is "calculated" in the specific subclasses of the `Property` class. It is then converted to a TitleCase representation (EveryWordStartsWithACapitalLetter).
 
-DataType is added as a string property. RawDataType is the same as DataType for all `ValueTypeProperty` instances. `ReferenceProperty` instances have a "Guid" as their RawDataType. When the Multiplicity of the ORM **Role** that resulted in the creation of the `Property` is ORM **Multiplicity.OneToMany** or **Multiplicity.ZeroToMany**, the `Property`'s DataType and RawDataType will be a List.
-
+DataType is added as a string property. The `OrmDataType` will hold the datatype from ORM's perspective.
 #### ValueTypeProperty
 
 A `ValueTypeProperty` has an extra property: IsImplicitBooleanValue. This property is set to the value of the IsImplicitBooleanValue property of the ORM **ObjectType**. When it is set to true, usually this means tat the property is the result of the presence of an Unary ORM **FactType** in the Model.
 
 The DataType property of a `ValueTypeProperty` is based on the ORM **ValueType**'s ConceptualDataType. Its DataTypeId is mapped to a string representation. If **Multiplicity** defines it, then the DataType returns a List.
 
-If the `ValueTypeProperty` represents an ImplicitBooleanValue the Name of the `ValueTypeProperty` will be derived from the ORM **FactType**'s ReadingOrders. Otherwise the Name of the ORM **Role** that resulted in the creation of the `ValueTypeProperty` will be set as the Name of the `ValueTypeProperty`. If that Name is empty, the ORM **ObjectType**'s name will be set as the Name of the `ValueTypeProperty`.
+If the `ValueTypeProperty` represents an ImplicitBooleanValue the Name of the `ValueTypeProperty` will be derived from the ORM **FactType**'s ReadingOrders. Otherwise the Name of the ORM **Role**'s name that resulted in the creation of the `ValueTypeProperty` will be set as the Name of the `ValueTypeProperty`. If that Name is empty, the ORM **ObjectType**'s name will be set as the Name of the `ValueTypeProperty`.
 
-#### ReferenceProperty (ClassProperty and ObjectifiedClassProperty)
+#### ReferenceProperty
 
 The DataType property of a `ReferenceProperty` is the ORM **ObjectType**'s Name as a TitleCase representation (EveryWordStartsWithACapitalLetter).
 
 **Order of assumptions when "calculating" the name of a `ReferenceProperty`**
 
 - When the ORM **Role's** Name that resulted in the creation of the `ReferenceProperty` is not empty, then the ORM **Role's** Name will be used as the `ReferenceProperty`'s Name.
+- If the ORM Class is an ORM `ObjectifiedType` then the name of the ORM `ObjectType` will be used as the property name.
 - When the `Class` where the `ReferenceProperty` will be added to is an ORM **ObjectifiedType** then the ORM **ObjectifiedType**'s Name will be used as the `ReferenceProperty`'s Name.
 - When the first ORM **ReadingOrder** of the ORM **FactType**'s ReadingOrders property is equal to the `Class`'s ORM **ObjectType,** the ORM **ReadingOrder** will be used to "calculate" and set the `ReferenceProperty`'s Name. 
-- Otherwise the ORM **FactType**'s name will be set as the `ReferenceProperty`'s Name. Is that is emtpy, the ORM **ObjectType**'s Name that resulted in the creation of the `ReferenceProperty` will be set as the `ReferenceProperty`'s Name.
+- Otherwise the ORM **FactType**'s name will be set as the `ReferenceProperty`'s Name. If that is emtpy, the ORM **ObjectType**'s Name that resulted in the creation of the `ReferenceProperty` will be set as the `ReferenceProperty`'s Name.
 
 When the Multiplicity of the ORM **Role** that resulted in the creation of the `ReferenceProperty` is ORM **Multiplicity.OneToMany** or **Multiplicity.ZeroToMany**, an "s" is added as the suffix of the `ReferenceProperty`'s Name.
