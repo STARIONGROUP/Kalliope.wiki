@@ -47,11 +47,19 @@ First `clean` the solution and then `pack`. The pack command will build and crea
 
 ```
 dotnet clean -c Release Kalliope.sln
-dotnet pack -c Release Kalliope.sln
+dotnet pack --include-source -c Release Kalliope.sln -o .
 ```
 
 In case you want to push the new nugets to https://nuget.org use the following command. You will require an API Key. This needs to be repeated for each nuget that needs to be published.
 
 ```
 dotnet nuget push Kalliope.MAJOR.MINOR.PATCH.nupkg -s https://api.nuget.org/v3/index.json -k "your-api-key"
+dotnet nuget push Kalliope.Common.MAJOR.MINOR.PATCH.nupkg -s https://api.nuget.org/v3/index.json -k "your-api-key"
+dotnet nuget push Kalliope.DTO.MAJOR.MINOR.PATCH.nupkg -s https://api.nuget.org/v3/index.json -k "your-api-key"
+dotnet nuget push Kalliope.Dal.MAJOR.MINOR.PATCH.nupkg -s https://api.nuget.org/v3/index.json -k "your-api-key"
+dotnet nuget push Kalliope.Xml.MAJOR.MINOR.PATCH.nupkg -s https://api.nuget.org/v3/index.json -k "your-api-key"
+dotnet nuget push Kalliope.OO.MAJOR.MINOR.PATCH.nupkg -s https://api.nuget.org/v3/index.json -k "your-api-key"
 ```
+
+> **Note**
+> The `release-nuget.bat` script can be used to build and release all packages in the solution. The nuget API key needs to be provided as argument
