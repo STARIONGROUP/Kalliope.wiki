@@ -9,17 +9,23 @@ as relationships. For information modeling, fact-oriented graphical notations ar
 
 # How to use Kalliope
 
-> MORE COMING SOON
+  - Install the Kalliope.OO nuget in your solution
+  - Use the `OrmModelLoader` to load an ORM model which returns the `OrmRoot`
+  - Use the `ClassGenerator` to convert the ORM model into an Object Oriented model that can be used to generate OO class libraries, SQL schema, HTML docs, etc.
+
+> NOTE: Kalliope is a work in progress. Due to the fact that the xml schema that is used by the NORMA tool is not 100% in the public domain, the XML reader is not complete and will throw (on purpose) an exception when it encounters an XML Element it does not yet `know` about. In case this happens, please raise a ticket and provide a sample ORM file so that the issue can reproduced and corrected in a new release.
 
 # Solution Structure
 
 The Kalliope solution contains the following projects:
-  - Kalliope: Provides the POCO classes that have been (reverse-engineered) from the ORM2 and associated meta-models.
+  - Kalliope: Provides the POCO classes that have been [reverse-engineered](orm-reverse-engineering.md) from the ORM2 and associated meta-models.
   - Kalliope.Common: Provides common C# attributes and enumeration data-types that are used throughout the solution.
   - Kalliope.DTO: Provides code-generated DTO representions of the POCO classes. Instances of DTO classes are read from a data-source such as an XML file or a REST API.
   - Kalliope.Dal: Provides code-generated factory classess and business logic that convert DTO's into a dereferenced POCO based object-graph.
   - Kalliope.Xml: Provides XML Readers that deserialize the contents of an ORM2 (XML) file.
   - Kalliope.Xml.Tests: Suite of tests to verify that the `Kalliope.Xml` works properly.
+  - Kalliope.OO: Converts an ORM model into an object oriented model using C# classes, interfaces and properties. 
+  - Kalliope.OO.Tests: Suite of tests to verify that the `Kalliope.OO` works properly.
   - Kalliope.Generator: Provides convention-based dotliquid code generators that use the Kalliope library for code-generation of Kalliope code.
   - Kalliope.Generator.Tests: Suite of tests to verify the code-generators and to perform code-generation
 
