@@ -22,7 +22,10 @@ A manual build can be created as well, follow the steps to create pre-release nu
   1. Run all unit tests and verify that they pass
   1. Make sure the version numbers of the projects are incremented when things have changed; the project makes use of [SEMVER](https://semver.org/).
   1. Update the <PackageReleaseNotes> in the .csproj files; this will be visible on https://nuget.org
+  1. Push this state to development and verify the quality metrics on SonarQube
+  1  Create a Tag on GitHub using the same version as used in the .csproj file
   1. Via the GitHub web-ui `draft a new release` referencing the tag and set the `release title` to `Version MAJOR.MINOR.PATCH`. The description of the release shall mention the updates referencing the GitHub issue numbers.
+  1. rebase master from development and push to origin
 
 > NOTE: The `.csproj` files contain settings that indicate that a symbols package is created as well. When using `dotnet push` to publish the packages on https://nuget.org, the symbols packages will be pushed as well.
 
