@@ -14,7 +14,7 @@ The following attributes can be identified:
 | IgnoreAttribute | The Ignore attribute is used to decorate POCO classes that shall be ignored for any code generation purposes |
 
 The information that is used to determine which attribute to use, and what value its properties must have, is derived (reverse engineered) from the ORM DSL and the ORM XSD. These files can be found here:
-  - DSL: https://github.com/RHEAGROUP/Kalliope/tree/master/Kalliope/Resources
-  - XSD: https://github.com/RHEAGROUP/Kalliope/tree/master/Kalliope.Xml/Resources
+  - DSL: https://github.com/STARIONGROUP/Kalliope/tree/master/Kalliope/Resources
+  - XSD: https://github.com/STARIONGROUP/Kalliope/tree/master/Kalliope.Xml/Resources
 
   Read more about the Kalliope data model [[here|Kalliope-Data-Model]]
